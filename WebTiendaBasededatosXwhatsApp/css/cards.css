@@ -1,0 +1,256 @@
+/* --- Grid de Productos Estilo Marketplace --- */
+.products-grid {
+    display: grid;
+    /* Optimizado para mostrar más productos en pantalla (estilo AliExpress) */
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    padding: 20px 5%;
+}
+
+/* --- Tarjeta de Producto con Efecto Flotante --- */
+.product-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    animation: fadeInUp 0.6s ease backwards;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Asegura que todas las tarjetas midan lo mismo en la misma fila */
+}
+
+.product-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    z-index: 10;
+}
+
+/* Imagen del Producto - REVISADO */
+.product-card img {
+    width: 100%;
+    height: 250px; /* Alto fijo para uniformidad */
+    object-fit: contain; /* Ajusta la foto sin deformar ni recortar */
+    background-color: #fff; /* Fondo blanco para imágenes transparentes */
+    padding: 10px; /* Espacio para que la imagen no toque los bordes */
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.08); /* Zoom ligeramente menor para no salirse del contenedor */
+}
+
+/* Información del Producto */
+.product-card .info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Hace que este contenedor ocupe el espacio sobrante */
+    gap: 5px;
+}
+
+.product-card .cat {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: var(--primary);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.product-card h3 {
+    font-size: 1rem;
+    margin: 5px 0;
+    color: var(--secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.product-card .price {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+/* Botón de Acción Rápida */
+.product-card .actions {
+    margin-top: auto; /* Empuja los botones siempre al final de la tarjeta */
+    display: flex;
+    gap: 8px;
+}
+
+.product-card .btn-add {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    background: var(--light);
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.product-card .btn-add:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* --- MODAL DE DETALLES --- */
+
+.modal-details {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.details-content {
+    background: white;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    border-radius: 15px;
+    padding: 30px;
+    position: relative;
+    overflow-y: auto;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px; /* Aumentado para mejor respiro */
+}
+
+.details-left img {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: contain;
+    max-height: 400px;
+}
+
+.close-details {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #333;
+    z-index: 10;
+}
+
+/* Badge Amarillo Choice */
+.badge-choice {
+    background: #ffdb00;
+    color: #000;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+/* Contenedor de Precio Estilo AliExpress */
+.price-container {
+    background: #fffbe6;
+    border: 1px solid #ffe58f;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.price-main {
+    color: #e62e04; /* Rojo AliExpress */
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.price-main .currency { 
+    font-size: 18px; 
+    margin-right: 2px;
+}
+
+.bundle-tag {
+    color: #e62e04;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Botón de compra llamativo */
+.btn-buy-now {
+    background: #e62e04;
+    color: white;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-buy-now:hover { 
+    background: #cf2904; 
+    transform: translateY(-2px);
+}
+
+/* Caja de Envío */
+.shipping-box {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #666;
+}
+
+.delivery-date {
+    color: #222;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+.rating-stars {
+    color: #ffdb00;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.rating-stars span {
+    color: #999;
+    margin-left: 8px;
+}
+
+.product-description {
+    line-height: 1.6;
+    color: #444;
+    font-size: 15px;
+}
+
+/* --- RESPONSIVE --- */
+
+@media (max-width: 600px) {
+    .details-grid { 
+        grid-template-columns: 1fr; 
+    }
+    .product-card img {
+        height: 180px; /* Un poco más bajo en móvil para ver más productos */
+    }
+    .details-content {
+        padding: 20px;
+        width: 95%;
+    }
+}

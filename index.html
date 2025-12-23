@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nando | Software Engineer & Entrepreneur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="canvas-container">
+        <canvas id="bg-canvas"></canvas>
+    </div>
+
+    <div id="progress-bar"></div>
+
+    <nav>
+        <div class="logo">NANDO<span>.</span></div>
+        <ul>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#about">Sobre mí</a></li>
+            <li><a href="#roadmap">Roadmap</a></li> 
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content" data-aos="fade-up">
+            <h1>Nando | <span id="maquina-escribir" class="typing-text"></span><span class="cursor">|</span></h1>
+            <p>Estudiante de Ingeniería de Software enfocado en soluciones escalables y emprendimiento digital.</p>
+            <div class="btns">
+                <a href="#proyectos" class="btn-primary">Ver Proyectos</a>
+                <a href="#contacto" class="btn-secondary">Hablemos</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section" data-aos="fade-up">
+        <div class="stat-item">
+            <h2 class="counter">5to</h2>
+            <p>Ciclo Ingeniería</p>
+        </div>
+        <div class="stat-item">
+            <h2 class="counter">+10</h2>
+            <p>Proyectos Web</p>
+        </div>
+        <div class="stat-item">
+            <h2 class="counter">100%</h2>
+            <p>Enfocado en Mobile</p>
+        </div>
+    </section>
+
+    <section id="about" class="about-modern">
+        <div class="about-container">
+            <div class="about-text" data-aos="fade-right">
+                <span class="badge">Mi Trayectoria</span>
+                <h2>Ingeniero en formación, <br><span>Emprendedor por naturaleza.</span></h2>
+                <p>Como estudiante de Ingeniería de Software, no solo aprendo código, construyo soluciones. Mi meta es dominar el ecosistema <strong>Apple & Android</strong> para ofrecer aplicaciones que cambien el juego.</p>
+            </div>
+            <div class="about-visual" data-aos="fade-left">
+                <div class="floating-cube"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-slider">
+        <div class="slider-track">
+            <span>React</span><span>Node.js</span><span>Swift</span><span>Kotlin</span><span>JavaScript</span><span>Firebase</span>
+            <span>React</span><span>Node.js</span><span>Swift</span><span>Kotlin</span><span>JavaScript</span><span>Firebase</span>
+        </div>
+    </section>
+
+    <section id="roadmap" class="roadmap-section">
+        <div class="section-header" data-aos="fade-up">
+            <span class="badge">Evolución</span>
+            <h2>Roadmap 2026: Mobile & Más</h2>
+        </div>
+
+        <div class="timeline">
+            <div id="barra-voladora" class="timeline-progress"></div>
+            
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="date">Q1 2026</span>
+                    <h3>Dominio de Ecosistemas</h3>
+                    <p>Especialización profunda en Swift (iOS) y Kotlin (Android).</p>
+                </div>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="date">Q2 2026</span>
+                    <h3>Lanzamiento de App Ventas</h3>
+                    <p>Venta de soluciones híbridas: Web + Mobile App.</p>
+                </div>
+            </div>
+
+            <div class="next-gen-tech" data-aos="fade-up">
+                <div class="tech-icons-container">
+                    <div class="tech-icon-box">
+                        <img src="https://img.icons8.com/color/96/000000/swift.png" alt="Swift">
+                        <span>Swift</span>
+                    </div>
+                    <div class="tech-icon-box">
+                        <img src="https://img.icons8.com/color/96/000000/kotlin.png" alt="Kotlin">
+                        <span>Kotlin</span>
+                    </div>
+                    <div class="tech-icon-box">
+                        <img src="https://img.icons8.com/color/48/firebase.png" alt="Firebase">
+                        <span>Firebase</span>
+                    </div>
+                </div>
+                <p class="demo-tag">*(Fase de Implementación Avanzada)*</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="proyectos" class="portfolio-section">
+        <div class="section-header" data-aos="fade-up">
+            <span class="badge">Mi Portafolio</span>
+            <h2>Proyectos Destacados</h2>
+        </div>
+        
+        <div class="projects-grid">
+            
+            <div class="project-card" data-aos="fade-up">
+                <a href="./WebTiendaBasededatosXwhatsApp/" target="_blank" class="project-link">
+                    <div class="project-img">
+                        <div class="overlay"><span>Ver E-commerce <i class="fas fa-external-link-alt"></i></span></div>
+                        <img src="./img/basedatos.webp" alt="Nexus Market Pro">
+                    </div>
+                    <div class="project-info">
+                        <h3>Nexus Market Pro</h3>
+                        <p>E-commerce avanzado con gestión dinámica de productos mediante base de datos y pedidos por WhatsApp.</p>
+                        <div class="tags"><span>JavaScript</span><span>Data Persistence</span></div>
+                    </div>
+                </a>
+            </div>
+        
+            <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                <a href="./WebTiendaxWhatsApp/" target="_blank" class="project-link">
+                    <div class="project-img">
+                        <div class="overlay"><span>Ver Catálogo <i class="fas fa-external-link-alt"></i></span></div>
+                        <img src="./img/webXwhatsApp.webp" alt="Tienda WhatsApp">
+                    </div>
+                    <div class="project-info">
+                        <h3>WhatsApp Fast Store</h3>
+                        <p>Catálogo digital ágil diseñado para emprendedores que buscan cerrar ventas directamente en WhatsApp.</p>
+                        <div class="tags"><span>Responsive</span><span>Sales Strategy</span></div>
+                    </div>
+                </a>
+            </div>
+        
+            <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                <a href="./Webhelados/" target="_blank" class="project-link">
+                    <div class="project-img">
+                        <div class="overlay"><span>Ver Landing <i class="fas fa-external-link-alt"></i></span></div>
+                        <img src="./img/Webhelados.webp" alt="Web Helados">
+                    </div>
+                    <div class="project-info">
+                        <h3>Sweet Cream Landing</h3>
+                        <p>Landing page creativa para heladerías, enfocada en el impacto visual y la experiencia de usuario.</p>
+                        <div class="tags"><span>UI/UX</span><span>Food Design</span></div>
+                    </div>
+                </a>
+            </div>
+        
+            <div class="project-card" data-aos="fade-up">
+                <a href="./WebMedica/" target="_blank" class="project-link">
+                    <div class="project-img">
+                        <div class="overlay"><span>Ver Landing <i class="fas fa-external-link-alt"></i></span></div>
+                        <img src="./img/WebMedica.webp" alt="Web Medica">
+                    </div>
+                    <div class="project-info">
+                        <h3>Medical Health Portal</h3>
+                        <p>Sitio corporativo médico con interfaz profesional para clínicas y consultorios privados.</p>
+                        <div class="tags"><span>Healthcare</span><span>Corporate UI</span></div>
+                    </div>
+                </a>
+            </div>
+        
+            <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                <a href="./WebEscolar/" target="_blank" class="project-link">
+                    <div class="project-img">
+                        <div class="overlay"><span>Ver Landing <i class="fas fa-external-link-alt"></i></span></div>
+                        <img src="./img/WebEscolar.webp" alt="Web Escolar">
+                    </div>
+                    <div class="project-info">
+                        <h3>Plataforma Educativa</h3>
+                        <p>Landing page informativa para instituciones educativas con secciones de servicios y contacto.</p>
+                        <div class="tags"><span>Education</span><span>Clean Arch</span></div>
+                    </div>
+                </a>
+            </div>
+        
+            <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                <a href="./webDepas/" target="_blank" class="project-link">
+                    <div class="project-img">
+                        <div class="overlay"><span>Ver Landing <i class="fas fa-external-link-alt"></i></span></div>
+                        <img src="./img/WebDepas.webp" alt="Web Depas">
+                    </div>
+                    <div class="project-info">
+                        <h3>Inmobiliaria Nexus</h3>
+                        <p>Visualización de propiedades y departamentos con diseño moderno y minimalista.</p>
+                        <div class="tags"><span>Real Estate</span><span>Modern Design</span></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="services-section">
+        <div class="section-header" data-aos="fade-up">
+            <span class="badge">Mi Expertise</span>
+            <h2>Servicios que Transforman tu Visión</h2>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card" data-aos="zoom-in">
+                <div class="service-icon-wrapper">
+                    <i class="fas fa-code-branch"></i>
+                </div>
+                <h3>Desarrollo Web Arquitectónico</h3>
+                <p>No solo hago webs, implemento arquitectura limpia (Clean Architecture) para sitios escalables, rápidos y seguros.</p>
+                <ul class="service-tags">
+                    <li>React</li>
+                    <li>Performance</li>
+                    <li>SEO</li>
+                </ul>
+            </div>
+
+            <div class="service-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="service-icon-wrapper">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Apps Móviles Nativas & Híbridas</h3>
+                <p>Desarrollo de soluciones de alto rendimiento para iOS y Android, optimizando la experiencia de usuario (UX).</p>
+                <ul class="service-tags">
+                    <li>Swift</li>
+                    <li>Kotlin</li>
+                    <li>UX/UI</li>
+                </ul>
+            </div>
+
+            <div class="service-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="service-icon-wrapper">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3>Estrategias de Crecimiento Digital</h3>
+                <p>Impulsamos tu presencia con analítica de datos y optimización continua para convertir visitas en ventas.</p>
+                <ul class="service-tags">
+                    <li>Analytics</li>
+                    <li>Cloud</li>
+                    <li>Scaling</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact-section">
+        <div class="contact-container" data-aos="zoom-in">
+            <span class="badge">¿Tienes un proyecto?</span>
+            <h2>¡Impulsemos tu presencia <span>digital!</span></h2>
+            <div class="contact-grid">
+                <a href="https://wa.me/51902081866" target="_blank" class="contact-card">
+                    <div class="icon">📱</div>
+                    <h3>WhatsApp</h3>
+                    <p>902 081 866</p>
+                </a>
+                <a href="https://github.com/NandoWeb2005" target="_blank" class="contact-card">
+                    <div class="icon">🚀</div>
+                    <h3>GitHub</h3>
+                    <p>@NandoWeb2005</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Nando - Ingeniero de Software & Emprendedor. <br> 
+        <span>Construyendo el futuro del desarrollo mobile.</span></p>
+    </footer>
+
+    <a href="https://wa.me/51902081866" class="whatsapp-float" target="_blank">
+        <span class="tooltip">¿Hablamos de tu web?</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js"></script>
+    <script src="./script.js"></script>
+
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        
+        VanillaTilt.init(document.querySelectorAll(".service-card"), {
+            max: 15,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2,
+        });
+
+        VanillaTilt.init(document.querySelectorAll(".project-card"), {
+            max: 10,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.5,
+        });
+
+        const textoElemento = document.getElementById('maquina-escribir');
+        const frases = ["Software Engineer", "Web Developer", "Mobile Entrepreneur"];
+        let fraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeEffect() {
+            const currentFrase = frases[fraseIndex];
+            if (isDeleting) {
+                textoElemento.textContent = currentFrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textoElemento.textContent = currentFrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+            if (!isDeleting && charIndex === currentFrase.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                fraseIndex = (fraseIndex + 1) % frases.length;
+                typeSpeed = 500;
+            }
+            setTimeout(typeEffect, typeSpeed);
+        }
+        document.addEventListener('DOMContentLoaded', typeEffect);
+    </script>
+</body>
+</html>

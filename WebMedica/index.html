@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta Médica | Atención Local Profesional</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <div class="logo">Salud<span>Local</span></div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#contacto" class="btn-nav">Agendar Cita</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text" data-aos="fade-right">
+                <span class="badge">Atención Médica en [Tu Ciudad]</span>
+                <h1>Tu salud merece un trato <span>humano y moderno.</span></h1>
+                <p>Bienvenido a una consulta donde te escuchamos. Tecnología de vanguardia con el corazón de un médico de confianza.</p>
+                <div class="hero-btns">
+                    <a href="#contacto" class="btn-primary">Reservar Mi Cita</a>
+                    <a href="#servicios" class="btn-secondary">Saber Más</a>
+                </div>
+            </div>
+            <div class="hero-image" data-aos="zoom-in" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=800" alt="Doctora sonriendo">
+            </div>
+        </div>
+    </header>
+
+    <section id="servicios" class="services">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Especialidades</h2>
+            <div class="services-grid">
+                <div class="service-card" data-aos="flip-left" data-aos-delay="100">
+                    <div class="icon">🩺</div>
+                    <h3>Medicina General</h3>
+                    <p>Revisiones anuales y diagnóstico preventivo integral.</p>
+                </div>
+                <div class="service-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="icon">💉</div>
+                    <h3>Vacunación</h3>
+                    <p>Esquemas completos para niños y adultos de la comunidad.</p>
+                </div>
+                <div class="service-card" data-aos="flip-left" data-aos-delay="300">
+                    <div class="icon">🧬</div>
+                    <h3>Análisis</h3>
+                    <p>Laboratorio clínico con resultados rápidos y precisos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="about">
+        <div class="container about-flex">
+            <div class="about-content" data-aos="fade-right">
+                <h2>Médicos de comunidad, tecnología de ciudad.</h2>
+                <p>Nuestra consulta nació para romper con la atención genérica. Aquí conocemos tu nombre y tu historial.</p>
+                <ul class="features">
+                    <li>✨ Atención sin esperas largas.</li>
+                    <li>✨ Equipos de última generación.</li>
+                    <li>✨ Localizado en el centro de [Tu Ciudad].</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact">
+        <div class="container">
+            <div class="contact-card" data-aos="zoom-in-up">
+                <h2>Agendar Consulta</h2>
+                <p>Completa el formulario y te confirmaremos vía WhatsApp o correo.</p>
+                <form id="contact-form" action="https://formspree.io/f/TU_ID_AQUI" method="POST">
+                    <div class="form-row">
+                        <input type="text" name="name" placeholder="Tu Nombre completo" required>
+                        <input type="email" name="email" placeholder="Tu Correo Electrónico" required>
+                    </div>
+                    <textarea name="message" placeholder="¿Cómo podemos ayudarte?" rows="4"></textarea>
+                    <button type="submit" class="btn-submit">Enviar Solicitud de Cita</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

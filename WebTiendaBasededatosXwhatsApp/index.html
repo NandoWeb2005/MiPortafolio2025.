@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Market | Global Store</title>
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/slider.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="promo-marquee">
+        <div class="marquee-content">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueGZ3bmZ3bmZ3bmZ3bmZ3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZ25vcmUmY3Q9cw/3o7TKVUn7iM8FMEU24/giphy.gif" alt="gift" class="promo-gif">
+            <span>🔥 ¡OFERTA FLASH: 20% en toda la tienda!</span>
+            <span>|</span>
+            <span>🚚 Envío GRATIS por compras mayores a S/ 150</span>
+            <span>|</span>
+            <span>🎁 Regalo sorpresa por tu primera compra</span>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueGZ3bmZ3bmZ3bmZ3bmZ3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZ25vcmUmY3Q9cw/3o7TKVUn7iM8FMEU24/giphy.gif" alt="gift" class="promo-gif">
+            <span>🔥 ¡OFERTA FLASH: 20% en toda la tienda!</span>
+            <span>|</span>
+            <span>🚚 Envío GRATIS por compras mayores a S/ 150</span>
+            <span>|</span>
+            <span>🎁 Regalo sorpresa por tu primera compra</span>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="top-bar">
+            <div class="logo">NEXUS<span>MARKET</span></div>
+            
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Buscar productos en Nexus Market...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="user-actions">
+                <div class="auth-buttons">
+                    <a href="#" class="btn-login">Iniciar Sesión</a>
+                    <a href="#" class="btn-register">Registrarse</a>
+                </div>
+                <div class="cart-icon" onclick="toggleCarrito()" style="cursor: pointer; position: relative;">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="categories-nav">
+            <ul>
+                <li class="has-submenu">Categorías <i class="fas fa-chevron-down"></i>
+                    <div class="mega-menu">
+                        <div class="menu-grid">
+                            <div class="column">
+                                <h4>Moda y Belleza</h4>
+                                <ul>
+                                    <li onclick="filtrarPor('Ropa de Mujer')">Ropa de Mujer</li>
+                                    <li onclick="filtrarPor('Lencería')">Lencería</li>
+                                    <li onclick="filtrarPor('Ropa de Hombre')">Ropa de Hombre</li>
+                                    <li onclick="filtrarPor('Belleza y Salud')">Belleza y Salud</li>
+                                    <li onclick="filtrarPor('Joyas y Relojes')">Joyas y Relojes</li>
+                                </ul>
+                            </div>
+                            <div class="column">
+                                <h4>Tecnología</h4>
+                                <ul>
+                                    <li onclick="filtrarPor('Informática')">Informática y Oficina</li>
+                                    <li onclick="filtrarPor('Electrónica')">Electrónica</li>
+                                    <li onclick="filtrarPor('Teléfonos')">Teléfonos y Telecom.</li>
+                                    <li onclick="filtrarPor('Electrodomésticos')">Electrodomésticos</li>
+                                </ul>
+                            </div>
+                            <div class="column">
+                                <h4>Hogar y Otros</h4>
+                                <ul>
+                                    <li onclick="filtrarPor('Hogar y Jardín')">Hogar y Jardín</li>
+                                    <li onclick="filtrarPor('Iluminación')">Iluminación</li>
+                                    <li onclick="filtrarPor('Muebles')">Muebles</li>
+                                    <li onclick="filtrarPor('Bebé y Maternidad')">Bebé y Maternidad</li>
+                                    <li onclick="filtrarPor('Mascotas')">Mascotas</li>
+                                </ul>
+                            </div>
+                            <div class="column">
+                                <h4>Pasatiempos</h4>
+                                <ul>
+                                    <li onclick="filtrarPor('Deportes')">Deportes y Entretenimiento</li>
+                                    <li onclick="filtrarPor('Juguetes')">Juguetes y Juegos</li>
+                                    <li onclick="filtrarPor('Disfraces')">Disfraces</li>
+                                    <li onclick="filtrarPor('Herramientas')">Herramientas e Industria</li>
+                                    <li onclick="filtrarPor('todas')" style="color: var(--primary); font-weight: bold; margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px;">
+                                        <i class="fas fa-th-large"></i> Ver Todo el Catálogo
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li onclick="filtrarPor('Ofertas')">Ofertas del Día</li>
+                <li onclick="ordenarPorVentas()" style="cursor:pointer;">Más Vendidos</li>
+                <li onclick="filtrarPor('Nuevo')">Novedades</li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="promo-slider" id="promo-slider">
+        <div class="slides-container" id="slides-container"></div>
+        <button class="slider-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="slider-btn next" onclick="moveSlide(1)">&#10095;</button>
+        <div class="slider-dots" id="slider-dots"></div>
+    </section>
+
+    <div class="filter-container">
+        <div class="price-filter-wrapper">
+            <span class="filter-label">Presupuesto:</span>
+            <div class="input-group">
+                <span class="currency">S/</span>
+                <input type="number" id="min-price" placeholder="Min" class="price-input">
+            </div>
+            <div class="divider">-</div>
+            <div class="input-group">
+                <span class="currency">S/</span>
+                <input type="number" id="max-price" placeholder="Max" class="price-input">
+            </div>
+            <button id="btn-filter" class="filter-submit" onclick="filtrarPorPrecio()">
+                <i class="fas fa-filter"></i> Filtrar
+            </button>
+
+            <div style="width: 1px; height: 30px; background: #ddd; margin: 0 10px;" class="v-divider"></div>
+
+            <div class="sort-container">
+                <span class="filter-label">Ordenar por:</span>
+                <div class="select-wrapper">
+                    <i class="fas fa-sort-amount-down-alt sort-icon"></i>
+                    <select id="sort-price" class="sort-select" onchange="ordenarProductos(this.value)">
+                        <option value="default">Relevancia</option>
+                        <option value="low">Precio: Menor a Mayor</option>
+                        <option value="high">Precio: Mayor a Menor</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="shop-container">
+        <div class="products-grid" id="products-grid"></div>
+    </main>
+
+    <div id="cart-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2>Mi Carrito</h2>
+                <span class="close" onclick="toggleCarrito()" style="cursor:pointer; font-size: 2rem;">&times;</span>
+            </div>
+            <hr><br>
+            <div id="cart-items-container"></div> 
+            <div class="cart-total-section">
+                <span>Total: </span><span id="cart-total-price">S/ 0.00</span>
+            </div>
+            <button onclick="enviarWhatsApp()" class="btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> Finalizar Pedido
+            </button>
+        </div>
+    </div>
+
+    <div id="details-modal" class="modal-details" style="display: none;">
+        <div class="details-content">
+            <span class="close-details" onclick="cerrarDetalles()">&times;</span>
+            <div class="details-grid">
+                <div class="details-left">
+                    <img id="view-p-img" src="" alt="Producto">
+                </div>
+                <div class="details-right">
+                    <div class="badge-choice">Choice</div>
+                    <h2 id="view-p-nombre"></h2>
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i> 4.9 <span>303 Reseñas</span>
+                    </div>
+                    <div class="price-container">
+                        <div class="price-main">
+                            <span class="currency">S/</span>
+                            <span id="view-p-precio"></span>
+                        </div>
+                    </div>
+                    <p id="view-p-descripcion" class="product-description"></p>
+                    <div class="shipping-box">
+                        <p><i class="fas fa-truck"></i> <strong>Envío gratis</strong></p>
+                    </div>
+                    <button class="btn-buy-now">Añadir a mis selecciones</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-container" class="notification-container"></div>
+
+    <a href="https://wa.me/51902081866?text=Hola%20Nexus%20Market!%20Me%20interesa%20realizar%20un%20pago." 
+       class="whatsapp-float" 
+       target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span>Pago por WhatsApp</span>
+    </a>
+
+    <script>let productosEnPantalla = [...misProductos];</script>
+    <script src="js/slider.js"></script>
+    <script src="js/render.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Nexus Market</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/global.css">
+    <style>
+        :root { --primary: #2ecc71; --danger: #ff4757; --dark: #2f3542; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; margin: 0; }
+        .admin-container { max-width: 1000px; margin: 20px auto; padding: 20px; }
+        .card-admin { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        input, select, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        .btn-publish { background: var(--primary); color: white; border: none; padding: 15px; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-publish:disabled { background: #ccc; }
+        .product-item-admin { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; background: #fff; margin-bottom: 10px; border-radius: 8px; transition: 0.2s; }
+        .product-item-admin:hover { transform: scale(1.01); box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .btn-delete { background: none; border: none; cursor: pointer; font-size: 1.2rem; transition: 0.2s; }
+        .btn-delete:hover { transform: scale(1.2); }
+        optgroup { font-weight: bold; color: var(--dark); background: #f9f9f9; }
+    </style>
+</head>
+<body>
+
+    <div id="admin-wrapper" style="display: none;">
+        <nav style="display: flex; justify-content: space-between; align-items: center; background: var(--dark); padding: 15px 30px; color: white;">
+            <h2 style="margin:0;">Nexus Market <span style="font-size: 0.8rem; color: var(--primary);">Admin Panel</span></h2>
+            <button onclick="cerrarSesion()" style="background: var(--danger); color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">
+                <i class="fas fa-sign-out-alt"></i> Salir
+            </button>
+        </nav>
+
+        <div class="admin-container">
+            <div class="card-admin">
+                <h3><i class="fas fa-plus-circle"></i> Subir Nuevo Producto</h3>
+                <form id="product-form">
+                    <label>Nombre del Producto</label>
+                    <input type="text" id="p-nombre" placeholder="Ej: iPhone 15 Pro Max" required>
+                    
+                    <label>Precio (S/)</label>
+                    <input type="number" id="p-precio" step="0.01" placeholder="2999.00" required>
+                    
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <select id="p-categoria" required>
+                            <option value="" disabled selected>Selecciona una categoría</option>
+                            <optgroup label="Moda y Belleza">
+                                <option value="Ropa de Mujer">Ropa de Mujer</option>
+                                <option value="Lencería">Lencería</option>
+                                <option value="Ropa de Hombre">Ropa de Hombre</option>
+                                <option value="Belleza y Salud">Belleza y Salud</option>
+                                <option value="Joyas y Relojes">Joyas y Relojes</option>
+                            </optgroup>
+                            <optgroup label="Tecnología">
+                                <option value="Informática">Informática y Oficina</option>
+                                <option value="Electrónica">Electrónica</option>
+                                <option value="Teléfonos">Teléfonos y Telecom.</option>
+                                <option value="Electrodomésticos">Electrodomésticos</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <label>Descripción</label>
+                    <textarea id="p-desc" rows="3" placeholder="Detalles del producto..."></textarea>
+
+                    <label>Imagen del Producto (Opcional)</label>
+                    <input type="file" id="p-foto" accept="image/*"> <button type="button" id="btn-save" class="btn-publish" onclick="guardarProducto()">
+                        <i class="fas fa-paper-plane"></i> Publicar en la Nube
+                    </button>
+                </form>
+            </div>
+
+            <div class="card-admin">
+                <h3><i class="fas fa-boxes"></i> Inventario en Tiempo Real</h3>
+                <div id="lista-gestion-productos">
+                    <p style="text-align:center; color:gray;">Conectando con Firestore...</p>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <script type="module">
+        import { db, auth, storage } from './js/firebase-config.js';
+        import { collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+
+        onAuthStateChanged(auth, (user) => {
+            const wrapper = document.getElementById('admin-wrapper');
+            if (user) {
+                if(wrapper) wrapper.style.display = "block";
+                activarEscuchaProductos();
+            } else {
+                window.location.href = "login.html";
+            }
+        });
+
+        async function subirImagen(file) {
+            const nombreLimpio = file.name.replace(/\s+/g, '_');
+            const storageRef = ref(storage, `productos/${Date.now()}_${nombreLimpio}`);
+            const snapshot = await uploadBytes(storageRef, file);
+            return await getDownloadURL(snapshot.ref);
+        }
+
+        window.guardarProducto = async function() {
+            const btn = document.getElementById('btn-save');
+            const fileInput = document.getElementById('p-foto');
+            const file = fileInput.files[0];
+            const nombre = document.getElementById('p-nombre').value;
+            const precio = parseFloat(document.getElementById('p-precio').value);
+            const categoria = document.getElementById('p-categoria').value;
+            const descripcion = document.getElementById('p-desc').value;
+
+            if(!nombre || !categoria || isNaN(precio)) {
+                return alert("Por favor, completa Nombre, Precio y Categoría.");
+            }
+
+            try {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Procesando...';
+
+                // Lógica de Imagen Opcional
+                let imagenFinal;
+                if (file) {
+                    imagenFinal = await subirImagen(file);
+                } else {
+                    // Imagen por defecto si no se sube ninguna
+                    imagenFinal = "https://via.placeholder.com/300x300?text=Nexus+Market+Imagen";
+                }
+
+                await addDoc(collection(db, "productos"), {
+                    nombre: nombre,
+                    precio: precio,
+                    categoria: categoria, 
+                    descripcion: descripcion || "",
+                    imagen: imagenFinal,
+                    timestamp: serverTimestamp()
+                });
+
+                alert("¡Producto publicado con éxito!");
+                document.getElementById('product-form').reset();
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Error al guardar en la nube.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Publicar en la Nube';
+            }
+        };
+
+        function activarEscuchaProductos() {
+            const listaContenedor = document.getElementById('lista-gestion-productos');
+            const q = query(collection(db, "productos"), orderBy("timestamp", "desc"));
+            
+            onSnapshot(q, (snapshot) => {
+                listaContenedor.innerHTML = "";
+                snapshot.forEach((pDoc) => {
+                    const p = pDoc.data();
+                    const item = document.createElement('div');
+                    item.className = "product-item-admin";
+                    item.innerHTML = `
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <img src="${p.imagen}" style="width:45px; height:45px; border-radius:6px; object-fit:cover;">
+                            <div>
+                                <strong style="display:block;">${p.nombre}</strong>
+                                <span style="color:var(--primary); font-size:0.85rem;">S/ ${p.precio.toFixed(2)} | ${p.categoria}</span>
+                            </div>
+                        </div>
+                        <button onclick="eliminarProducto('${pDoc.id}')" class="btn-delete">
+                            <i class="fas fa-trash-alt" style="color:var(--danger);"></i>
+                        </button>`;
+                    listaContenedor.appendChild(item);
+                });
+            });
+        }
+
+        window.eliminarProducto = async (id) => {
+            if(confirm("¿Eliminar este producto definitivamente?")) {
+                try { await deleteDoc(doc(db, "productos", id)); } catch (e) { console.error(e); }
+            }
+        };
+
+        window.cerrarSesion = () => {
+            signOut(auth).then(() => { window.location.href = "login.html"; });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+/* --- Estilos del Slider Principal --- */
+.promo-slider, #promo-slider {
+    width: 100%;
+    background-color: #000;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* EL TOQUE DE RESPONSIVIDAD */
+    height: 50vh;           /* En PC ocupa la mitad de la altura de la pantalla */
+    min-height: 300px;      /* Evita que se vea muy chiquito */
+    max-height: 500px;      /* Evita que sea gigante en monitores grandes */
+    z-index: 10;
+}
+
+.slides-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.slides-container img {
+    min-width: 100%;
+    height: 100%;
+    object-fit: cover;      /* Mantiene la proporción sin deformar */
+    display: none;          /* Se ocultan por defecto */
+}
+
+.slides-container img.active {
+    display: block;
+    animation: fadeSlider 0.8s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Navegación (Puntos) --- */
+.slider-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 20;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.dot.active { 
+    background: var(--primary); 
+    width: 30px; 
+    border-radius: 10px; 
+}
+
+/* --- Flechas de Navegación (Opcionales) --- */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.3);
+    color: white;
+    padding: 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    z-index: 25;
+    transition: 0.3s;
+}
+
+.slider-btn:hover { background: var(--primary); }
+.prev { left: 10px; border-radius: 0 5px 5px 0; }
+.next { right: 10px; border-radius: 5px 0 0 5px; }
+
+/* --- Animaciones --- */
+@keyframes fadeSlider {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+/* --- Ajuste para Celulares (Responsive) --- */
+@media (max-width: 768px) {
+    #promo-slider, .promo-slider {
+        height: 40vh;       /* Un poco más bajo en móviles para priorizar el catálogo */
+    }
+    
+    .slider-dots {
+        bottom: 15px;
+    }
+}

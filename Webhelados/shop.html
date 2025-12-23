@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda | Real Fruit Ice Cream</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">FRUIT<span>ICE</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="shop.html" style="color:var(--pink)">Tienda</a></li>
+            <li><a href="about.html">Nosotros</a></li>
+            <li><a href="contact.html">Contacto</a></li>
+            <li class="cart-icon" onclick="toggleCart()" style="cursor:pointer">
+                <i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span>
+            </li>
+        </ul>
+    </nav>
+
+    <section class="section">
+        <h2 class="section-title">Haz tu Pedido</h2>
+        <div class="product-grid" id="product-container">
+            </div>
+    </section>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header"><h3>Tu Pedido</h3><button onclick="toggleCart()">X</button></div>
+        <div id="cart-items"></div>
+        <div class="cart-footer">
+            <p>Total: NZD $<span id="cart-total">0.00</span></p>
+            <button class="btn-checkout" onclick="checkout()">Ir a la Caja</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
